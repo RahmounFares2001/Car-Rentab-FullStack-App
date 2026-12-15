@@ -24,7 +24,8 @@ services:
     ports:
       - "${SERVER_PORT:-5000}:5000"
     env_file:
-      - ./server/.env
+      - path: ./server/.env
+        required: false
     environment:
       PORT: 5000
       DOMAIN: ${DOMAIN:-http://localhost:8080}
