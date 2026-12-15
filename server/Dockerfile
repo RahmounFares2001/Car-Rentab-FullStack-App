@@ -3,7 +3,7 @@ WORKDIR /app
 
 COPY package*.json ./
 ENV PUPPETEER_SKIP_DOWNLOAD=true
-RUN npm ci
+RUN npm install
 
 COPY . .
 RUN npm run build
@@ -21,7 +21,7 @@ ENV PUPPETEER_SKIP_DOWNLOAD=true
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
 
 COPY package*.json ./
-RUN npm ci --omit=dev
+RUN npm install --omit=dev
 
 COPY --from=builder --chown=node:node /app/dist ./dist
 COPY --from=builder --chown=node:node /app/utils ./utils
