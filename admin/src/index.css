@@ -1,0 +1,92 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 218 27% 6%;
+    --foreground: 220 8% 97%;
+
+    --card: 220 18% 8%;
+    --card-foreground: 220 8% 97%;
+
+    --popover: 220 18% 8%;
+    --popover-foreground: 220 8% 97%;
+
+    --primary: 42 96% 55%;
+    --primary-foreground: 220 27% 6%;
+
+    --secondary: 220 15% 12%;
+    --secondary-foreground: 220 8% 97%;
+
+    --muted: 220 15% 12%;
+    --muted-foreground: 220 8% 65%;
+
+    --accent: 220 15% 15%;
+    --accent-foreground: 220 8% 97%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 15%;
+    --input: 220 15% 15%;
+    --ring: 42 96% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 18% 8%;
+    --sidebar-foreground: 220 8% 85%;
+    --sidebar-primary: 42 96% 55%;
+    --sidebar-primary-foreground: 220 27% 6%;
+    --sidebar-accent: 220 15% 12%;
+    --sidebar-accent-foreground: 220 8% 97%;
+    --sidebar-border: 220 15% 15%;
+    --sidebar-ring: 42 96% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(135deg, hsl(220 27% 6%) 0%, hsl(220 18% 8%) 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+  
+  .premium-gradient {
+    background: linear-gradient(135deg, hsl(42 96% 55%) 0%, hsl(42 86% 45%) 100%);
+  }
+  
+  .hover-scale {
+    @apply transition-all duration-300 hover:scale-105;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

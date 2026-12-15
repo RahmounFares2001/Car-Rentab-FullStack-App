@@ -1,0 +1,87 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: rentcar-mongo
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - rentcar_net
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: rentcar-server
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "${SERVER_PORT:-5000}:5000"
+    env_file:
+      - ./server/.env
+    environment:
+      PORT: 5000
+      DOMAIN: ${DOMAIN:-http://localhost:8080}
+      DOMAIN2: ${DOMAIN2:-http://localhost:8081}
+      BACKEND_URL: ${BACKEND_URL:-http://localhost:5000}
+      SUCCESS_URL: ${SUCCESS_URL:-http://localhost:8080/reservation/confirmation}
+      SUCCESS_URL_PROLONGATION: ${SUCCESS_URL_PROLONGATION:-http://localhost:8080/prolongation/confirmation}
+      ERROR_URL: ${ERROR_URL:-http://localhost:8080/404}
+    volumes:
+      - ./server/public:/app/public
+      - ./server/var/secure_docs:/app/var/secure_docs
+    depends_on:
+      - mongo
+    networks:
+      - rentcar_net
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE: ${NEXT_PUBLIC_API_BASE:-http://localhost:5000}
+        NEXT_PUBLIC_API_BASE_PUBLIC: ${NEXT_PUBLIC_API_BASE_PUBLIC:-http://localhost:5000/public}
+        NEXT_PUBLIC_API_SECURE_DOCS: ${NEXT_PUBLIC_API_SECURE_DOCS:-http://localhost:5000/var/secure_docs}
+    container_name: rentcar-client
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "${CLIENT_PORT:-8080}:3000"
+    depends_on:
+      - server
+    networks:
+      - rentcar_net
+
+  admin:
+    build:
+      context: ./admin
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE: ${VITE_API_BASE:-http://localhost:5000}
+        VITE_API_BASE_PUBLIC: ${VITE_API_BASE_PUBLIC:-http://localhost:5000/public}
+        VITE_API_SECURE_DOCS: ${VITE_API_SECURE_DOCS:-http://localhost:5000/var/secure_docs}
+    container_name: rentcar-admin
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "${ADMIN_PORT:-8081}:80"
+    depends_on:
+      - server
+    networks:
+      - rentcar_net
+
+volumes:
+  mongo_data:
+
+networks:
+  rentcar_net:
+    driver: bridge
