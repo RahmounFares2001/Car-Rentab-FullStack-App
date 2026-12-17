@@ -25,3 +25,6 @@ coverage/
 # Optional: ignore lock files
 package-lock.json
 yarn.lock
+
+# System design docs
+/system design/
